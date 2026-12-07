@@ -1,0 +1,11 @@
+# Learning Objectives {.unnumbered}
+
+By the end of this course, you will be able to:
+
+- Identify common computational issues caused by floating-point arithmetic, such as rounding and overflow, and program defensively against these errors.
+- Explain how the gradient descent algorithm and its variants work.
+- Explain the fundamental concepts of neural networks, including layers, nodes, and activation functions, and implement basic neural networks using `PyTorch`.
+- Illustrate the process of backpropagation in neural network training.
+- Explain how convolutional neural networks work and implement them for image classification using `PyTorch`.
+- Explain and apply transfer learning and its different flavours: "out-of-the-box", "feature extractor", and "fine tuning".
+- Describe at a high level the basic principles and architecture of object detection models such as YOLO.

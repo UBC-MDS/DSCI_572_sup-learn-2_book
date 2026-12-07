@@ -1,0 +1,114 @@
+# Preface {.unnumbered}
+
+![](book/img/dsci572_header.png){fig-alt="DSCI 572: Supervised Learning II" width="100%"}
+
+This book accompanies DSCI 572: Supervised Learning II, an eight-lecture course in the Master of Data Science program at the University of British Columbia. Building on DSCI 571, it examines how models learn their parameters and introduces neural networks for supervised learning.
+
+In DSCI 571, you used models through a common interface: fit a model to training data, make predictions, and evaluate those predictions on unseen examples. Here, we look more closely at what happens during fitting. How does an algorithm find parameters that reduce a loss? How can a network learn useful representations from images? And what can go wrong when we carry out these calculations with finite-precision numbers?
+
+We develop these ideas through small numerical examples, visual explanations, and Python implementations. NumPy helps us explore the underlying computations, and PyTorch provides the tools to build and train neural networks. The emphasis remains on understanding why a method works, recognizing its limitations, and making informed choices in an applied workflow.
+
+## Who this book is for {.unnumbered}
+
+The primary audience is Master of Data Science students who have completed DSCI 571 or have equivalent experience with supervised learning. You should be familiar with training and test data, model evaluation, overfitting, and the distinction between parameters and hyperparameters.
+
+You should also be comfortable writing short Python programs and working with NumPy arrays. We develop the mathematical ideas through intuition and concrete examples before adding technical detail. You do not need prior experience with neural networks or PyTorch.
+
+## The goal of this book {.unnumbered}
+
+Our goal is to help you understand the computations behind model training and use that understanding to build and assess neural networks. By working through the book, you will learn to:
+
+1. **Recognize numerical limitations:** explain how floating-point representation affects computations and write code that avoids common numerical failures.
+2. **Understand optimization:** explain gradient descent and its variants, and connect parameter updates to the loss a model is trying to reduce.
+3. **Build and train neural networks:** explain layers, nodes, activation functions, and backpropagation, and implement basic networks in PyTorch.
+4. **Work with image models:** explain and implement convolutional neural networks for image classification, and apply pretrained models through transfer learning.
+5. **Look beyond classification:** describe the basic principles and architecture of object detection models such as YOLO.
+
+The [course learning objectives](learning-objectives.qmd) state these goals in more detail, including the different approaches to transfer learning.
+
+## How to use this book {.unnumbered}
+
+The chapters build on one another. Chapter 1 examines floating-point numbers and numerical reliability. Chapter 2 introduces gradient descent, and Chapter 3 develops stochastic gradient descent and the first neural-network concepts. Chapter 4 brings these ideas into PyTorch. The later course material develops neural-network training further, introduces convolutional networks and transfer learning, and extends image recognition to tasks such as object detection.
+
+Read the explanations alongside the code, and pause to predict what an example will do before running it. When a result surprises you, inspect the intermediate values and connect them to the explanation. Use the exercises to practise interpreting numerical behaviour, explaining parameter updates, and making choices about model training.
+
+As the models become more flexible, the evaluation principles from DSCI 571 remain essential. Reducing training loss does not establish that a model will work well on new data. Keep asking both how a model learns and what evidence supports its performance beyond the training set.
+
+Students taking DSCI 572 should follow the schedule and assessment instructions for their course offering. The book serves as a reference for the core material and can also be used independently by readers with the prerequisite background.
+
+## Acknowledgments {.unnumbered}
+
+These notes build on materials from DSCI 571 and CPSC 330 and have evolved through the development of DSCI 572 and have benefited from the contributions and feedback of instructors, teaching assistants, and students.
+
+Over the years, several instructors (Mike Gelbart, Tom Beuzen, Arman Seyed-Ahmadi, Varada Kolhatkar, Prajeet Bajpai), teaching assistants, and students have contributed to the course materials and provided valuable feedback that has helped improve these notes. Thank you all! 
+
+OpenAI's Codex was used to adapt the lecture notes into textbook format and to revise the prose for clarity and flow. All revisions were reviewed by the author (Varada Kolhatkar), who takes responsibility for the final content.
+
+## License {.unnumbered}
+
+### Instructional Material
+
+All instructional material in this book and the corresponding repository is made available under the **Attribution 4.0 International** ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). 
+
+This is a human-readable summary of (and not a substitute for) the [license](https://creativecommons.org/licenses/by/4.0/legalcode).
+
+You are free:
+
+* to **Share**---copy and redistribute the material in any medium or format
+* to **Adapt**---remix, transform, and build upon the material
+
+for any purpose, even commercially.
+
+The licensor cannot revoke these freedoms as long as you follow the
+license terms.
+
+Under the following terms:
+
+* **Attribution**---You must give appropriate credit (mentioning that
+  your work is derived from work that is Copyright © 2026 Varada Kolhatkar, where practical, linking to https://github.com/UBC-MDS/DSCI_572_sup-learn-2_book), provide a [link to the license][cc-by-human], and indicate if changes were made. You may do
+  so in any reasonable manner, but not in any way that suggests the
+  licensor endorses you or your use.
+
+**No additional restrictions**---You may not apply legal terms or
+technological measures that legally restrict others from doing
+anything the license permits.  With the understanding that:
+
+Notices:
+
+* You do not have to comply with the license for elements of the
+  material in the public domain or where your use is permitted by an
+  applicable exception or limitation.
+* No warranties are given. The license may not give you all of the
+  permissions necessary for your intended use. For example, other
+  rights such as publicity, privacy, or moral rights may limit how you
+  use the material.
+
+### Software
+
+Except where otherwise noted, the example programs and other software
+provided in this book and the corresponding repository are made available under the
+MIT license.
+
+MIT License
+
+Copyright (c) 2027 Varada Kolhatkar and Prajeet Bajpai
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+[cc-by-human]: https://creativecommons.org/licenses/by/4.0/

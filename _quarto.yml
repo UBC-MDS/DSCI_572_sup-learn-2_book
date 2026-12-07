@@ -1,0 +1,45 @@
+project:
+  type: book
+
+book:
+  title: "DSCI 572: Supervised Learning II"
+  reader-mode: true
+  page-navigation: true
+  favicon: "book/img/mds-hex-sticker.png"
+
+  sidebar:
+    style: floating
+    collapse-level: 2
+    logo: "book/img/mds-hex-sticker.png"
+
+  navbar:
+    background: "#002145"
+    foreground: "#FFFFFF"
+
+  chapters:
+    - index.qmd
+    - learning-objectives.qmd
+    - part: "Lectures"
+      chapters:
+        - book/01_floating-point-numbers.ipynb
+#        - book/02_gradient-descent.ipynb
+#        - book/03_sgd-intro-to-nn.ipynb
+#        - book/04_pytorch-neural-networks-pt1.ipynb
+
+format:
+  html:
+    theme: cosmo
+    css: style.css
+    toc: true
+    toc-depth: 4
+    number-sections: false
+    code-copy: true
+    math: katex
+    # anchor-sections: true
+    smooth-scroll: true
+    mermaid: {}
+    grid:
+      sidebar-width: 250px
+      body-width: 960px
+      margin-width: 200px
+      gutter-width: 1.3em
