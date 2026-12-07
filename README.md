@@ -46,7 +46,9 @@ Chapter 1 has been revised into textbook form, with worked examples, optional de
 
 ## Publishing
 
-The GitHub Actions workflow in `.github/workflows/` renders and publishes pushes to `main` to the `gh-pages` branch. Configure GitHub Pages for this repository to serve the published book. The workflow currently renders notebooks without re-executing them.
+The workflow in `.github/workflows/publish.yml` renders the Quarto book and deploys `_book/` directly to GitHub Pages on pushes to `main`. It can also be run manually from the Actions tab. Notebook cells are not re-executed during publishing; update their saved outputs before committing changes that affect results.
+
+In the repository’s **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. Serving the source files from `main` instead displays the README through Jekyll rather than the rendered book. No `gh-pages` branch is required by this workflow.
 
 ## Acknowledgments and licenses
 
