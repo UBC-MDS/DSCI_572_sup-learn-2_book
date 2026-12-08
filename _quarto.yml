@@ -22,7 +22,7 @@ book:
     - part: "Lectures"
       chapters:
         - book/01_floating-point-numbers.ipynb
-#        - book/02_gradient-descent.ipynb
+        - book/02_gradient-descent.ipynb
 #        - book/03_sgd-intro-to-nn.ipynb
 #        - book/04_pytorch-neural-networks-pt1.ipynb
 
@@ -34,7 +34,7 @@ format:
     toc-depth: 4
     number-sections: false
     code-copy: true
-    math: katex
+    html-math-method: katex
     # anchor-sections: true
     smooth-scroll: true
     mermaid: {}
