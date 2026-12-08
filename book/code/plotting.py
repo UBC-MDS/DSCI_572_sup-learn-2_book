@@ -444,8 +444,8 @@ def plot_gradient_descent(x, y, w, alpha, tolerance=2e-4, max_iterations=5000):
     x = x.flatten()
     mse = []
     df = pd.DataFrame()
-    for w in slopes:
-        df[f"{w:.2f}"] = w * x  # store predictions for plotting later
+    for iteration, weight in enumerate(slopes):
+        df[iteration] = weight * x  # keep each iteration distinct
     slope_range = np.arange(0.4, 1.65, 0.05)
     for w in slope_range:
         mse.append(mean_squared_error(y, w * x))  # calc MSE
@@ -500,8 +500,8 @@ def plot_gradient_descent(x, y, w, alpha, tolerance=2e-4, max_iterations=5000):
     )
     fig.add_trace(
         go.Scatter(
-            x=np.array(slopes[0]),
-            y=np.array(losses[0]),
+            x=np.array([slopes[0]]),
+            y=np.array([losses[0]]),
             line_color="red",
             mode="markers",
             marker=dict(size=18, line=dict(width=1, color="DarkSlateGrey")),
@@ -536,14 +536,14 @@ def plot_gradient_descent(x, y, w, alpha, tolerance=2e-4, max_iterations=5000):
             name=n,
             data=[
                 go.Scatter(x=x, y=y),
-                go.Scatter(x=x, y=df[f"{slope:.2f}"]),
+                go.Scatter(x=x, y=df[n]),
                 go.Scatter(x=mse["slope"], y=mse["squared_error"]),
                 go.Scatter(
                     x=np.array(slopes[: n + 1]),
                     y=np.array(losses[: n + 1]),
                     mode="markers" if n == 0 else "markers+lines",
                 ),
-                go.Scatter(x=np.array(slopes[n]), y=np.array(losses[n])),
+                go.Scatter(x=np.array([slopes[n]]), y=np.array([losses[n]])),
                 go.Scatter(text=f"<b>Slope {slope:.2f}<b>"),
             ],
             traces=[0, 1, 2, 3, 4, 5],
